@@ -1,37 +1,32 @@
-# ASCII-Art Generator
+# 🎨 ASCII Art Color
 
 ![Go Version](https://img.shields.io/badge/Go-1.20%2B-00ADD8?style=flat&logo=go)
 ![Status](https://img.shields.io/badge/Status-Completed-success)
 
-A command-line text processing tool written in Go. This program receives a string as an argument and outputs the string in a graphic representation using ASCII characters (Banner Format).
+A Go program that converts text into colored ASCII art. It supports direct text input, file input, and specific substring coloring.
 
-## 📋 Features
+## ⚙️ Workflow Steps
 
-This tool implements the following text transformations:
+1.  **Argument Parsing**: The program reads command-line arguments. The last argument is treated as the **Input Source**.
+2.  **Source Detection**:
+    * It checks if the source is a file path.
+    * **Smart File Logic**: If the file contains 2+ lines, the **first line** is treated as the substring to color, and the remaining lines are the text to print.
+    * If not a file, it treats the argument as a raw string.
+3.  **Normalization**: Converts Windows line endings (`\r\n`) to Unix (`\n`) for consistent processing.
+4.  **Map Initialization**: Creates a `colorMap` (a list of color codes matching the text length).
+5.  **Color Application**:
+    * Iterates through flags (e.g., `--color=red`).
+    * Finds the target characters in the text (entire text or specific substring).
+    * Updates the `colorMap` indices with the corresponding ANSI color code.
+6.  **Rendering**: The `ascii.PrintArt` function loops through the text and font file, applying the colors from the map while printing the ASCII characters slice by slice.
 
-### 1. Art Generation
-* **Standard Banner:** Maps input characters to the specific graphical representation found in `standard.txt`.
-    * *Height:* Each character is rendered with a height of 8 lines.
-* **ASCII Mapping:** Calculates the precise line index for every printable ASCII character (from space to tilde).
-    * *Formula:* `(ASCII_Value - 32) * 9 + 1`
+---
 
-### 2. Input Handling
-* **Newline Support:** Correctly interprets `\n` sequences within the argument string to create multi-line ASCII art.
-    * *Example:* `"Hello\nWorld"` prints on two separate lines.
-* **Escaped Character Processing:** Handles escaped newlines (`\\n`) and replaces them with actual line breaks for rendering.
+## 🚀 Run Code Types
 
-### 3. File System Interaction
-* **Dynamic File Reading:** Reads the external `standard.txt` file at runtime to fetch character templates.
-* **Error Handling:** Validates that the banner file exists and is readable before attempting execution.
-
-## 🚀 Usage
-
-### Prerequisites
-* Go installed on your machine.
-* The `standard.txt` file must be present in the project root directory.
-
-### Running the Program
-To use the tool, run the following command in your terminal:
-
+### 1. Full Text Coloring
+Colors the entire string provided.
 ```bash
-go run . main.go "<your_string>"
+go run . --color=red "hello world"
+go run . --color=#ff0000 "Hex Red"
+go run . --color="rgb(0, 255, 0)" "RGB Green"
